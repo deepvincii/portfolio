@@ -326,7 +326,7 @@ export default function HomeClient({
                                 LinkedIn
                             </a>
                             <a
-                                href="https://github.com/deep-vinci"
+                                href="https://github.com/deepvincii"
                                 target="_blank"
                                 rel="noreferrer"
                                 className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 bg-white text-black rounded-full font-bold text-[11px] sm:text-xs tracking-wide hover:bg-gray-200 transition uppercase whitespace-nowrap"

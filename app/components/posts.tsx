@@ -51,7 +51,7 @@ function BlogSkeleton() {
 const manualBlogPosts: BlogPost[] = [
     {
         title: "Asynchronous Programming",
-        url: "https://deep-vinci.github.io/asynchronous-js-demo/",
+        url: "https://deepvincii.github.io/asynchronous-js-demo/",
         publishedAt: "Thu, 20 Jun 2024 12:00:00 GMT",
         description: "In javascript there are mainly two different types of tasks which are blocking and non blocking, any task that takes a significant time to complete (relatively) is called blocking task in javascript (a huge while loop for an example) as that task is inserted into the call stack, javascript engine (which comprises of call stack and heap) first executes the loop then it clears of the loop off of the stack moving on to the next piece of code",
         image: ""

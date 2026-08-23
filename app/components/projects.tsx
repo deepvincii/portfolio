@@ -23,7 +23,7 @@ const projectInfo: ProjectInfo[] = [
     {
         id: 0,
         name: "FlushDB (LSM Tree Database)",
-        url: "https://github.com/deep-vinci/FlushDB",
+        url: "https://github.com/deepvincii/FlushDB",
         desc: "A custom Log-Structured Merge (LSM) Tree database engine built from scratch. Implements an efficient Write-Ahead Logger (WAL) and MemTables and a SSTable in Java for high-performance durability and sequential writes.",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
         date: "2025",
@@ -93,7 +93,7 @@ const projectInfo: ProjectInfo[] = [
     {
         id: 7,
         name: "APOD App",
-        url: "https://github.com/deep-vinci/Apod-app",
+        url: "https://github.com/deepvincii/Apod-app",
         desc: "An elegant Android application built with Kotlin to gracefully explore NASA's Astronomy Picture of the Day (APOD). Features an immersive UI to discover daily cosmic imagery and detailed astronomical context.",
         logo: "https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg",
         date: "2025",
@@ -122,7 +122,7 @@ const projectInfo: ProjectInfo[] = [
     {
         id: 8,
         name: "Re-implement C",
-        url: "https://github.com/deep-vinci/re-implement-c",
+        url: "https://github.com/deepvincii/re-implement-c",
         desc: "A comprehensive deep-dive into system-level operations, reimplementing standard C library functions from scratch to explore memory management, pointer arithmetic, and low-level execution semantics.",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg",
         date: "2025",

@@ -1,30 +1,42 @@
 import "./global.css";
+import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Navbar } from "./components/nav";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { FlickeringGrid } from "./components/flickering-grid";
+import { NavbarDock } from "./components/navbar-dock";
+import { DATA } from "./data/resume";
 
-export const viewport = {
+// Allo by Josh Puckett (SIL OFL 1.1, see fonts/allo/OFL.txt). Variable
+// weight and optical size; roundness fixed at the default "Friendly".
+const allo = localFont({
+    src: "./fonts/allo/AlloVariableFriendly.woff2",
+    variable: "--font-allo",
+    weight: "100 900",
+    display: "swap",
+});
+
+export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
-    // Let content flow under the notch/rounded corners; safe-area insets below
-    // keep the fixed chrome clear of them.
-    viewportFit: "cover" as const,
-    themeColor: "#0e0e0e",
 };
 
-export const metadata = {
+export const metadata: Metadata = {
+    metadataBase: new URL(DATA.url),
     title: {
-        default: "deepvinci's Portfolio",
-        template: "%s | deepvinci's Portfolio",
+        default: `${DATA.firstName} Portfolio`,
+        template: `%s | ${DATA.firstName} Portfolio`,
     },
-    description: "This is my portfolio.",
+    description:
+        "Software Engineering student obsessed with Backend Systems, Android Apps, and Distributed Services. Building, shipping, and exploring deep engineering.",
     openGraph: {
-        title: "deepvinci's Portfolio",
-        description: "This is my portfolio.",
-        url: "baseUrl",
-        siteName: "deepvinci's Portfolio",
+        title: `${DATA.name} — Portfolio`,
+        description:
+            "Software Engineering student obsessed with Backend Systems, Android Apps, and Distributed Services.",
+        url: DATA.url,
+        siteName: `${DATA.firstName} Portfolio`,
         locale: "en_US",
         type: "website",
     },
@@ -41,7 +53,7 @@ export const metadata = {
     },
 };
 
-const cx = (...classes) => classes.filter(Boolean).join(" ");
+const themeInitScript = `((a,b,c,d,e,f,g,h)=>{let i=document.documentElement,j=["light","dark"];function k(b){var c;(Array.isArray(a)?a:[a]).forEach(a=>{let c="class"===a,d=c&&f?e.map(a=>f[a]||a):e;c?(i.classList.remove(...d),i.classList.add(f&&f[b]?f[b]:b)):i.setAttribute(a,b)}),c=b,h&&j.includes(c)&&(i.style.colorScheme=c)}if(d)k(d);else try{let a=localStorage.getItem(b)||c,d=g&&"system"===a?window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light":a;k(d)}catch(a){}})("class","theme","light",null,["light","dark"],null,true,true)`;
 
 export default function RootLayout({
     children,
@@ -49,21 +61,33 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html
-            lang="en"
-            className={cx(
-                "dark text-white bg-[#0e0e0e]",
-                GeistSans.variable,
-                GeistMono.variable
-            )}
-        >
-            <body className="page-shell antialiased w-full max-w-[1260px] mx-auto mt-8 sm:mt-12 mb-28 sm:mb-24 overflow-x-hidden selection:bg-[#10b981] selection:text-white">
-                <main className="flex-auto min-w-0 flex flex-col">
-                    <Navbar />
+        <html lang="en" suppressHydrationWarning>
+            <body
+                className={`min-h-screen bg-background font-sans antialiased relative ${GeistSans.variable} ${GeistMono.variable} ${allo.variable}`}
+            >
+                <script
+                    dangerouslySetInnerHTML={{ __html: themeInitScript }}
+                />
+                <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
+                    <FlickeringGrid
+                        className="h-full w-full"
+                        squareSize={3}
+                        gridGap={3}
+                        interactive
+                        style={{
+                            maskImage:
+                                "linear-gradient(to bottom, black, transparent)",
+                            WebkitMaskImage:
+                                "linear-gradient(to bottom, black, transparent)",
+                        }}
+                    />
+                </div>
+                <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
                     {children}
-                    <Analytics />
-                    <SpeedInsights />
-                </main>
+                </div>
+                <NavbarDock />
+                <Analytics />
+                <SpeedInsights />
             </body>
         </html>
     );

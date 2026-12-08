@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" 
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <linearGradient id="a" x1="409.57" x2="409.49" y1="542.8" y2="516.46" gradientTransform="matrix(.69204 0 0 .67579 117.88 177.07)" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#e54141"/>
+    <stop offset="1" stop-color="#ffbd00"/>
+  </linearGradient>
+  <g transform="translate(-607.37 -814.1) scale(1.57597)">
+    <rect width="30.448" height="22.977" x="385.41" y="520.24" fill="url(#a)" rx="1.081"/>
+    <path fill="#ffffa9" fill-opacity=".733" d="M393.07 540.335a7.852 7.852 0 1 1 15.534.369c-.315 1.837-1.281 1.02-2.824 2.257l-3.266-1.53-1.65-2.055z"/>
+    <path fill="#7a2b1d" fill-rule="evenodd" d="M385.407 539.568c13.838-4.022 12.045 3.024 30.39-1.363l.05 3.92c.104 1.336-1.25 1.242-1.25 1.242h-28.15s-1.053-.262-1.05-1.43z"/>
+  </g>
+</svg>

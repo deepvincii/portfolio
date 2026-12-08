@@ -1,35 +1,44 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "SIH 2025 Certificate",
+    title: "SIH Certificate",
     description:
-        "Certificate from the Smart India Hackathon 2025 college round, where our team ranked in the Top 10 among 45 teams.",
+        "Smart India Hackathon University Finalist certificate — Top 10 college-wide and Top 45 out of 730 university teams.",
 };
 
 export default function SihCertificatePage() {
     return (
-        <section className="fixed inset-0 z-10 flex h-[100dvh] w-full overflow-hidden bg-[#0e0e0e] px-3 pb-24 pt-3 sm:px-6 sm:pb-28 sm:pt-6">
-            <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col overflow-hidden rounded-2xl border border-[#292929] bg-[#111] shadow-2xl shadow-black/40 sm:rounded-3xl">
-                <div className="relative min-h-0 flex-1 bg-[#171717] p-2 sm:p-4 lg:p-6">
+        <section className="flex flex-col gap-6">
+            <div>
+                <Link
+                    href="/#achievements"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+                >
+                    ← Back to Portfolio
+                </Link>
+            </div>
+            <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                <div className="bg-muted/40 p-3 sm:p-5">
                     <Image
                         src="/20260805_220507_rotated.jpg"
-                        alt="Smart India Hackathon 2025 college round certificate"
+                        alt="Smart India Hackathon college round certificate"
                         width={4624}
                         height={3280}
                         priority
-                        sizes="(max-width: 1024px) 100vw, 960px"
-                        className="h-full w-full rounded-xl object-contain sm:rounded-2xl"
+                        sizes="(max-width: 768px) 100vw, 640px"
+                        className="h-auto w-full rounded-lg object-contain"
                     />
                 </div>
-
-                <div className="shrink-0 border-t border-[#292929] px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
-                    <h1 className="text-base font-bold tracking-tight text-white sm:text-xl">
-                        Top 10 in the college round
+                <div className="border-t border-border px-5 py-4">
+                    <h1 className="text-base font-bold tracking-tight text-foreground sm:text-lg">
+                        Smart India Hackathon — University Finalist
                     </h1>
-                    <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[#a3a3a3] sm:text-sm">
-                        At the Smart India Hackathon college round, our team
-                        ranked among the Top 10 out of 45 participating teams.
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                        Ranked 3rd in Round 2, placed Top 10 college-wide, and
+                        finished in the Top 45 out of 730 competing university
+                        teams.
                     </p>
                 </div>
             </div>

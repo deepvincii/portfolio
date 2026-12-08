@@ -55,7 +55,7 @@ const projectInfo: ProjectInfo[] = [
     {
         id: 3,
         name: "Gitview",
-        url: "https://gitview.deepvinci.me/",
+        url: "https://gitview.dvinci.tech/",
         desc: "3D visualization tool that transforms your GitHub contribution graph into an interactive, visually engaging experience.",
         logo: "/gitview.png",
         date: "2025",
@@ -121,8 +121,8 @@ const projectInfo: ProjectInfo[] = [
     },
     {
         id: 8,
-        name: "Re-implement C",
-        url: "https://github.com/deepvincii/re-implement-c",
+        name: "C From Scratch",
+        url: "https://github.com/deepvincii/C-from-scratch",
         desc: "A comprehensive deep-dive into system-level operations, reimplementing standard C library functions from scratch to explore memory management, pointer arithmetic, and low-level execution semantics.",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg",
         date: "2025",

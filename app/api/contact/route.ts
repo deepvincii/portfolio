@@ -1,4 +1,18 @@
 import { NextResponse } from "next/server";
+
+// Contact form is switched off until the Resend and Turnstile keys are set
+// in Vercel (RESEND_API_KEY, TURNSTILE_SECRET_KEY,
+// NEXT_PUBLIC_TURNSTILE_SITE_KEY). To turn it back on, delete this handler
+// and uncomment the original one below.
+export async function POST() {
+    return NextResponse.json(
+        { error: "The contact form is currently disabled." },
+        { status: 503 },
+    );
+}
+
+/*
+import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
 const CONTACT_EMAIL = "deepakworkpc@gmail.com";
@@ -148,3 +162,4 @@ export async function POST(request: Request) {
         );
     }
 }
+*/

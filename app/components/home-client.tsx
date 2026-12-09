@@ -2,7 +2,8 @@
 
 import { motion } from "motion/react";
 import HoverBubble from "./heatmap-hover";
-import ContactModal from "./contact-modal";
+// Contact form disabled until its API keys are configured.
+// import ContactModal from "./contact-modal";
 
 export default function HomeClient({
     children,
@@ -88,7 +89,7 @@ export default function HomeClient({
                             </svg>
                         </motion.a>
                     </div>
-                    <ContactModal />
+                    {/* <ContactModal /> */}
                 </div>
                 </div>
             </div>

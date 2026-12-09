@@ -9,13 +9,19 @@ import { GitHubActivity } from "./components/github-activity";
 // Newsletter hidden for now: it doesn't save sign-ups yet.
 // import { NewsletterSection } from "./components/newsletter-section";
 import { SectionIndex } from "./components/section-index";
+import { SocialLinks } from "./components/social-links";
 import { DATA } from "./data/resume";
+import { getSocialProfiles } from "./data/social-profiles";
 
 export const revalidate = 3600;
 
 const BLUR_FADE_DELAY = 0.04;
+/** Temporary: set back to true to show the About section again. */
+const SHOW_ABOUT = false;
 
-export default function Page() {
+export default async function Page() {
+    const profiles = await getSocialProfiles();
+
     return (
         <main className="min-h-dvh flex flex-col gap-14 relative">
             <SectionIndex />
@@ -51,45 +57,48 @@ export default function Page() {
                                 . {DATA.heroBio.suffix}
                             </BlurFadeText>
                             <BlurFade delay={BLUR_FADE_DELAY * 3} yOffset={8}>
-                                <a
-                                    href={DATA.resumeUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group mt-3 inline-flex h-9 w-fit items-center gap-2 rounded-lg border border-border bg-background px-3.5 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        className="size-4 text-muted-foreground transition-colors group-hover:text-foreground"
-                                        aria-hidden="true"
+                                <div className="mt-3 flex flex-wrap items-center gap-2">
+                                    <a
+                                        href={DATA.resumeUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group inline-flex h-9 w-fit items-center gap-2 rounded-lg border border-border bg-background px-3.5 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                     >
-                                        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                                        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                                        <path d="M10 9H8" />
-                                        <path d="M16 13H8" />
-                                        <path d="M16 17H8" />
-                                    </svg>
-                                    Resume
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M7 7h10v10" />
-                                        <path d="M7 17 17 7" />
-                                    </svg>
-                                </a>
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            className="size-4 text-muted-foreground transition-colors group-hover:text-foreground"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                                            <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                                            <path d="M10 9H8" />
+                                            <path d="M16 13H8" />
+                                            <path d="M16 17H8" />
+                                        </svg>
+                                        Resume
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M7 7h10v10" />
+                                            <path d="M7 17 17 7" />
+                                        </svg>
+                                    </a>
+                                    <SocialLinks profiles={profiles} />
+                                </div>
                             </BlurFade>
                         </div>
 
@@ -109,31 +118,35 @@ export default function Page() {
                 </div>
             </section>
 
-            {/* About */}
-            <section id="about">
-                <div className="flex min-h-0 flex-col gap-y-4">
-                    <BlurFade delay={BLUR_FADE_DELAY * 3}>
-                        <h2 className="text-xl font-bold">About</h2>
-                    </BlurFade>
-                    <BlurFade delay={BLUR_FADE_DELAY * 4}>
-                        <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-                            {DATA.aboutParagraphs.map((paragraph, pIdx) => (
-                                <p key={pIdx}>
-                                    {paragraph.map((seg, sIdx) =>
-                                        seg.bold ? (
-                                            <strong key={sIdx}>
-                                                {seg.text}
-                                            </strong>
-                                        ) : (
-                                            <span key={sIdx}>{seg.text}</span>
-                                        ),
-                                    )}
-                                </p>
-                            ))}
-                        </div>
-                    </BlurFade>
-                </div>
-            </section>
+            {/* About (hidden temporarily to test a layout without it) */}
+            {SHOW_ABOUT && (
+                <section id="about">
+                    <div className="flex min-h-0 flex-col gap-y-4">
+                        <BlurFade delay={BLUR_FADE_DELAY * 3}>
+                            <h2 className="text-xl font-bold">About</h2>
+                        </BlurFade>
+                        <BlurFade delay={BLUR_FADE_DELAY * 4}>
+                            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
+                                {DATA.aboutParagraphs.map((paragraph, pIdx) => (
+                                    <p key={pIdx}>
+                                        {paragraph.map((seg, sIdx) =>
+                                            seg.bold ? (
+                                                <strong key={sIdx}>
+                                                    {seg.text}
+                                                </strong>
+                                            ) : (
+                                                <span key={sIdx}>
+                                                    {seg.text}
+                                                </span>
+                                            ),
+                                        )}
+                                    </p>
+                                ))}
+                            </div>
+                        </BlurFade>
+                    </div>
+                </section>
+            )}
 
             {/* Experience */}
             <section id="work">

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const SECTIONS = [
     { id: "hero", label: "Home" },
-    { id: "about", label: "About" },
+    // { id: "about", label: "About" }, // hidden temporarily, restore with SHOW_ABOUT in app/page.tsx
     { id: "work", label: "Experience" },
     { id: "achievements", label: "Hackathons" },
     { id: "projects", label: "Projects" },

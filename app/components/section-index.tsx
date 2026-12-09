@@ -64,11 +64,8 @@ export function SectionIndex() {
         <nav
             aria-label="Sections"
             // Sits just right of the 42rem content column instead of at the window edge.
-            className="hidden xl:flex fixed left-[calc(50%+21rem+3.5rem)] top-1/2 -translate-y-1/2 z-20 flex-col gap-2"
+            className="hidden xl:flex fixed left-[calc(50%+21rem+5.5rem)] top-1/2 -translate-y-1/2 z-20 flex-col gap-3"
         >
-            <span className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                Index
-            </span>
             {SECTIONS.map((s) => {
                 const isActive = active === s.id;
                 return (
@@ -76,7 +73,7 @@ export function SectionIndex() {
                         key={s.id}
                         href={`#${s.id}`}
                         aria-current={isActive ? "true" : undefined}
-                        className={`group flex items-center gap-2.5 text-sm transition-colors duration-500 ease-out ${
+                        className={`group flex items-center gap-3 text-[15px] transition-colors duration-500 ease-out ${
                             isActive
                                 ? "text-foreground"
                                 : "text-muted-foreground hover:text-foreground"
@@ -85,8 +82,8 @@ export function SectionIndex() {
                         <span
                             className={`h-px bg-current transition-[width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                                 isActive
-                                    ? "w-6 opacity-100"
-                                    : "w-3 opacity-40 group-hover:w-4 group-hover:opacity-70"
+                                    ? "w-8 opacity-100"
+                                    : "w-4 opacity-40 group-hover:w-6 group-hover:opacity-70"
                             }`}
                         />
                         {s.label}

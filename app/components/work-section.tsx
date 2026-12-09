@@ -58,9 +58,7 @@ function ExperienceCard({ work }: { work: WorkItem }) {
     return (
         <li className="border-dotted border-border [&:not(:last-child)]:border-b">
             <div
-                className={`flex flex-col gap-3 rounded-lg px-3 py-4 transition-colors duration-200 ${
-                    open ? "bg-muted/60" : ""
-                }`}
+                className="flex flex-col gap-3 rounded-lg px-3 py-4"
             >
                 <div className="flex items-start gap-4">
                     <LogoTile

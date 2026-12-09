@@ -6,7 +6,8 @@ import { SkillsSection } from "./components/skills-section";
 import { ProjectsSection } from "./components/projects-section";
 import { AchievementsSection } from "./components/achievements-section";
 import { GitHubActivity } from "./components/github-activity";
-import { NewsletterSection } from "./components/newsletter-section";
+// Newsletter hidden for now: it doesn't save sign-ups yet.
+// import { NewsletterSection } from "./components/newsletter-section";
 import { SectionIndex } from "./components/section-index";
 import { DATA } from "./data/resume";
 
@@ -149,12 +150,14 @@ export default function Page() {
                 </div>
             </section>
 
-            {/* Stay Updated */}
+            {/*
+            Stay Updated: hidden until the newsletter saves sign-ups.
             <section id="newsletter">
                 <BlurFade delay={BLUR_FADE_DELAY * 14}>
                     <NewsletterSection />
                 </BlurFade>
             </section>
+            */}
 
             {/* Contact */}
             <section id="contact">

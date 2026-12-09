@@ -257,6 +257,27 @@ export const DATA = {
     ] as SkillItem[],
     projects: [
         {
+            title: "howsystems.work",
+            href: "https://howsystems.work/",
+            dates: "2026",
+            category: "Web",
+            featured: true,
+            tagline: "System design, DevOps and AI, taught by animation in 60-second lessons",
+            description:
+                "Three tracks, system design, DevOps and how AI works, where every concept is a short hand-drawn animation. Each lesson plays like a reel: a few beats, one caption each, ending with one real control you change to see the effect. Built on Next.js with a custom Canvas 2D beat engine and an ink-and-riso drawing style.",
+            technologies: [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Canvas 2D",
+                "Vercel",
+            ],
+            links: [{ type: "Website", href: "https://howsystems.work/" }],
+            image: "/proj-img/howsystems-lesson.jpg",
+            imageAlt:
+                "A howsystems.work lesson, REST vs GraphQL: an animated phone fetching a profile in one GraphQL trip instead of four REST trips, with the topics on the left and notes on the right",
+        },
+        {
             title: "CampusFind",
             href: "https://paruluniversity-map.vercel.app/",
             dates: "2025",

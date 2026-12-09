@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { FlickeringGrid } from "./components/flickering-grid";
 import { NavbarDock } from "./components/navbar-dock";
+import { LaunchBanner } from "./components/launch-banner";
 import { DATA } from "./data/resume";
 
 // Allo by Josh Puckett (SIL OFL 1.1, see fonts/allo/OFL.txt). Variable
@@ -86,6 +87,7 @@ export default function RootLayout({
                     {children}
                 </div>
                 <NavbarDock />
+                <LaunchBanner />
                 <Analytics />
                 <SpeedInsights />
             </body>

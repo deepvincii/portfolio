@@ -17,6 +17,7 @@ const PALETTES: { light: Palette; dark: Palette } = {
 
 /**
  * Bottom-left launch card: a live halftone with the product's name over it.
+ * Hidden on phones, where it crowds the dock.
  * The whole card opens the site; once dismissed it stays away.
  */
 export function LaunchBanner() {
@@ -59,7 +60,7 @@ export function LaunchBanner() {
                         transition: { duration: 0.22, ease: EASE },
                     }}
                     transition={{ duration: 0.6, ease: EASE }}
-                    className="fixed inset-x-3 bottom-24 z-40 h-36 overflow-hidden rounded-xl border border-border shadow-lg sm:inset-x-auto sm:bottom-4 sm:left-4 sm:w-80"
+                    className="fixed bottom-4 left-4 z-40 hidden h-36 w-80 overflow-hidden rounded-xl border border-border shadow-lg sm:block"
                 >
                     <a
                         href={URL}

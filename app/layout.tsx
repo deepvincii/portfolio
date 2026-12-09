@@ -6,7 +6,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { FlickeringGrid } from "./components/flickering-grid";
-import { NavbarDock } from "./components/navbar-dock";
+import { ThemeToggle } from "./components/theme-toggle";
 import { LaunchBanner } from "./components/launch-banner";
 import { DATA } from "./data/resume";
 
@@ -75,11 +75,12 @@ export default function RootLayout({
                 <script
                     dangerouslySetInnerHTML={{ __html: themeInitScript }}
                 />
-                <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
+                <div className="absolute inset-0 top-0 left-0 right-0 h-[200px] overflow-hidden z-0">
                     <FlickeringGrid
                         className="h-full w-full"
                         squareSize={3}
                         gridGap={3}
+                        maxOpacity={0.45}
                         interactive
                         style={{
                             maskImage:
@@ -89,10 +90,10 @@ export default function RootLayout({
                         }}
                     />
                 </div>
-                <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+                <div className="relative z-10 max-w-2xl mx-auto py-12 sm:py-24 px-6">
                     {children}
                 </div>
-                <NavbarDock />
+                <ThemeToggle />
                 <LaunchBanner />
                 <Analytics />
                 <SpeedInsights />

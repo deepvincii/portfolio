@@ -121,11 +121,11 @@
 }
 
 .dark {
-    --background: #121212;
+    --background: #000000;
     --foreground: #fafafa;
-    --card: #171717;
+    --card: #000000;
     --card-foreground: #fafafa;
-    --popover: #171717;
+    --popover: #000000;
     --popover-foreground: #fafafa;
     --primary: #e5e5e5;
     --primary-foreground: #171717;
@@ -144,7 +144,7 @@
     --chart-3: #f99c00;
     --chart-4: #ac4bff;
     --chart-5: #ff2357;
-    --sidebar: #171717;
+    --sidebar: #000000;
     --sidebar-foreground: #fafafa;
     --sidebar-primary: #1447e6;
     --sidebar-primary-foreground: #fafafa;
@@ -156,11 +156,11 @@
 
 @supports (color: lab(0% 0 0)) {
     .dark {
-        --background: lab(5.26802% 0 0);
+        --background: lab(0% 0 0);
         --foreground: lab(98.26% 0 0);
-        --card: lab(7.78201% -0.0000149012 0);
+        --card: lab(0% 0 0);
         --card-foreground: lab(98.26% 0 0);
-        --popover: lab(7.78201% -0.0000149012 0);
+        --popover: lab(0% 0 0);
         --popover-foreground: lab(98.26% 0 0);
         --primary: lab(90.952% 0 -0.0000119209);
         --primary-foreground: lab(7.78201% -0.0000149012 0);
@@ -179,7 +179,7 @@
         --chart-3: lab(72.7183% 31.8672 97.9407);
         --chart-4: lab(52.0183% 66.11 -78.2316);
         --chart-5: lab(56.101% 79.4328 31.4532);
-        --sidebar: lab(7.78201% -0.0000149012 0);
+        --sidebar: lab(0% 0 0);
         --sidebar-foreground: lab(98.26% 0 0);
         --sidebar-primary: lab(36.9089% 35.0961 -85.6872);
         --sidebar-primary-foreground: lab(98.26% 0 0);

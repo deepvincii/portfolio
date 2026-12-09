@@ -278,28 +278,6 @@ export const DATA = {
                 "A howsystems.work lesson, REST vs GraphQL: an animated phone fetching a profile in one GraphQL trip instead of four REST trips, with the topics on the left and notes on the right",
         },
         {
-            title: "CampusFind",
-            href: "https://paruluniversity-map.vercel.app/",
-            dates: "2025",
-            category: "Web",
-            featured: true,
-            tagline: "Campus navigation PWA with Dijkstra routing and AR directions",
-            description:
-                "Full-stack campus navigation PWA built with Next.js, MapLibre GL, and Supabase. Implements GPU-accelerated OpenStreetMap/GeoJSON rendering, weighted Dijkstra & K-shortest paths routing, real-time AR directional guidance via device orientation sensors, and ImageKit CDN asset delivery.",
-            technologies: [
-                "Next.js",
-                "MapLibre GL",
-                "Supabase",
-                "OpenStreetMap",
-                "Dijkstra",
-                "PWA",
-            ],
-            links: [
-                { type: "Website", href: "https://paruluniversity-map.vercel.app/" },
-            ],
-            image: "/proj-img/campusmap.png",
-        },
-        {
             title: "NamasteSetu",
             href: "https://namastesetu.dvinci.tech/",
             dates: "2025",
@@ -321,6 +299,28 @@ export const DATA = {
             imageAlt:
                 "NamasteSetu translating the Ayurveda code AAE-01 Amavata to ICD-11 FA20, Rheumatoid arthritis, marked as an equivalent mapping",
             diagram: "rag",
+        },
+        {
+            title: "CampusFind",
+            href: "https://paruluniversity-map.vercel.app/",
+            dates: "2025",
+            category: "Web",
+            featured: true,
+            tagline: "Campus navigation PWA with Dijkstra routing and AR directions",
+            description:
+                "Full-stack campus navigation PWA built with Next.js, MapLibre GL, and Supabase. Implements GPU-accelerated OpenStreetMap/GeoJSON rendering, weighted Dijkstra & K-shortest paths routing, real-time AR directional guidance via device orientation sensors, and ImageKit CDN asset delivery.",
+            technologies: [
+                "Next.js",
+                "MapLibre GL",
+                "Supabase",
+                "OpenStreetMap",
+                "Dijkstra",
+                "PWA",
+            ],
+            links: [
+                { type: "Website", href: "https://paruluniversity-map.vercel.app/" },
+            ],
+            image: "/proj-img/campusmap.png",
         },
         {
             title: "Medical Emergency Service",

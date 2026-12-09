@@ -41,6 +41,12 @@ export const metadata: Metadata = {
         locale: "en_US",
         type: "website",
     },
+    twitter: {
+        card: "summary_large_image",
+        title: `${DATA.name} — Portfolio`,
+        description:
+            "Software Engineering student obsessed with Backend Systems, Android Apps, and Distributed Services.",
+    },
     robots: {
         index: true,
         follow: true,

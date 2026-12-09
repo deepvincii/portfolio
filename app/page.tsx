@@ -22,7 +22,7 @@ export default function Page() {
             {/* Hero */}
             <section id="hero">
                 <div className="mx-auto w-full max-w-2xl space-y-8">
-                    <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
+                    <div className="gap-x-10 gap-y-6 flex flex-col md:flex-row justify-between">
                         <div className="gap-2 flex flex-col order-2 md:order-1">
                             <BlurFadeText
                                 delay={BLUR_FADE_DELAY}
@@ -50,6 +50,47 @@ export default function Page() {
                                 </strong>
                                 . {DATA.heroBio.suffix}
                             </BlurFadeText>
+                            <BlurFade delay={BLUR_FADE_DELAY * 3} yOffset={8}>
+                                <a
+                                    href={DATA.resumeUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group mt-3 inline-flex h-9 w-fit items-center gap-2 rounded-lg border border-border bg-background px-3.5 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        className="size-4 text-muted-foreground transition-colors group-hover:text-foreground"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                                        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                                        <path d="M10 9H8" />
+                                        <path d="M16 13H8" />
+                                        <path d="M16 17H8" />
+                                    </svg>
+                                    Resume
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M7 7h10v10" />
+                                        <path d="M7 17 17 7" />
+                                    </svg>
+                                </a>
+                            </BlurFade>
                         </div>
 
                         <BlurFade

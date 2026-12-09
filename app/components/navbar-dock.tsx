@@ -69,7 +69,7 @@ function DockIcon({
     );
 }
 
-function ThemeToggleButton() {
+function ThemeToggleButton({ mouseX }: { mouseX: MotionValue<number> }) {
     const [isDark, setIsDark] = useState(false);
 
     useEffect(() => {
@@ -96,42 +96,44 @@ function ThemeToggleButton() {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring text-foreground rounded-full size-full cursor-pointer"
+            className="rounded-3xl cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
-            {/* Sun icon (shown in light mode) */}
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-full w-full dark:hidden"
-            >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2" />
-                <path d="M12 20v2" />
-                <path d="m4.93 4.93 1.41 1.41" />
-                <path d="m17.66 17.66 1.41 1.41" />
-                <path d="M2 12h2" />
-                <path d="M20 12h2" />
-                <path d="m6.34 17.66-1.41 1.41" />
-                <path d="m19.07 4.93-1.41 1.41" />
-            </svg>
-            {/* Moon icon (shown in dark mode) */}
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="hidden h-full w-full dark:block"
-            >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-            </svg>
+            <DockIcon mouseX={mouseX} label="Theme">
+                {/* Sun icon (shown in light mode) */}
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-full w-full dark:hidden"
+                >
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2" />
+                    <path d="M12 20v2" />
+                    <path d="m4.93 4.93 1.41 1.41" />
+                    <path d="m17.66 17.66 1.41 1.41" />
+                    <path d="M2 12h2" />
+                    <path d="M20 12h2" />
+                    <path d="m6.34 17.66-1.41 1.41" />
+                    <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+                {/* Moon icon (shown in dark mode) */}
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="hidden h-full w-full dark:block"
+                >
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+            </DockIcon>
         </button>
     );
 }
@@ -269,9 +271,7 @@ export function NavbarDock() {
                     className="shrink-0 h-2/3 m-auto w-px bg-border"
                 />
 
-                <DockIcon mouseX={mouseX} label="Theme">
-                    <ThemeToggleButton />
-                </DockIcon>
+                <ThemeToggleButton mouseX={mouseX} />
             </motion.div>
         </div>
     );

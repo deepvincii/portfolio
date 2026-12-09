@@ -207,6 +207,12 @@
     }
 }
 
+/* A small downward nudge, used on the "more projects" chevron. */
+@keyframes nudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+}
+
 @keyframes accordion-down {
     from {
         height: 0;

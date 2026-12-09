@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { DATA, type ProjectItem } from "../data/resume";
 import { BlurFade } from "./blur-fade";
 import { HalftoneField } from "./halftone-field";
@@ -269,33 +269,111 @@ function ProjectCard({ project }: { project: ProjectItem }) {
   );
 }
 
+function ChevronDown({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+/**
+ * Opens the rest of the projects. The next row peeks out from under a fade,
+ * and a pill filled with a live halftone sits over it. The dots are always
+ * on, thin out behind the label, and swell towards the pointer wherever it is
+ * on the page.
+ */
+function MoreProjects({
+  hidden,
+  onOpen,
+}: {
+  hidden: ProjectItem[];
+  onOpen: () => void;
+}) {
+  return (
+    // The whole strip opens the list, not just the button.
+    <div onClick={onOpen} className="group/peek relative -mt-2 cursor-pointer">
+      <div
+        // React 18's types lack `inert`; it keeps the peeking cards' links
+        // out of the tab order.
+        {...{ inert: true }}
+        aria-hidden="true"
+        className="pointer-events-none grid max-h-[136px] grid-cols-1 gap-3 overflow-hidden opacity-80 transition-opacity duration-300 group-hover/peek:opacity-100 sm:grid-cols-2 [mask-image:linear-gradient(to_bottom,black_10%,transparent_95%)]"
+      >
+        {hidden.slice(0, 2).map((project) => (
+          <ProjectCard key={project.title} project={project} />
+        ))}
+      </div>
+
+      <div className="absolute inset-x-0 bottom-4 flex justify-center">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpen();
+          }}
+          aria-expanded={false}
+          className="group/more relative isolate inline-flex h-10 items-center gap-2 overflow-hidden rounded-full border border-border bg-card px-12 text-sm font-medium text-foreground shadow-md transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/peek:-translate-y-0.5 group-hover/peek:shadow-lg active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer motion-reduce:transition-none"
+        >
+          <span aria-hidden="true" className="absolute inset-0 -z-10">
+            <HalftoneField active revealFrom="left" quiet={[0.3, 0.9]} trackPage />
+          </span>
+          Show {hidden.length} more projects
+          <ChevronDown className="size-4 animate-[nudge_1.6s_ease-in-out_infinite] group-hover/peek:animate-none motion-reduce:animate-none" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectsSection() {
   const [showAll, setShowAll] = useState(false);
-  const visible = showAll
-    ? DATA.projects
-    : DATA.projects.slice(0, INITIAL_COUNT);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const hidden = DATA.projects.slice(INITIAL_COUNT);
+  const visible = showAll ? DATA.projects : DATA.projects.slice(0, INITIAL_COUNT);
+
+  const collapse = () => {
+    setShowAll(false);
+    // Don't strand the reader below a list that just got shorter.
+    const top = sectionRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) sectionRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <div className="flex flex-col gap-y-5">
+    <div ref={sectionRef} className="flex flex-col gap-y-5 scroll-mt-8">
       <h2 className="text-xl font-bold">Projects</h2>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {visible.map((project, idx) => (
-          <BlurFade key={project.title} delay={0.03 * idx}>
+          <BlurFade key={project.title} delay={0.03 * (idx % INITIAL_COUNT)}>
             <ProjectCard project={project} />
           </BlurFade>
         ))}
       </div>
 
-      {DATA.projects.length > INITIAL_COUNT && (
+      {hidden.length > 0 && !showAll && (
+        <MoreProjects hidden={hidden} onOpen={() => setShowAll(true)} />
+      )}
+
+      {hidden.length > 0 && showAll && (
         <button
           type="button"
-          onClick={() => setShowAll((prev) => !prev)}
-          className="self-end inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+          onClick={collapse}
+          aria-expanded={true}
+          className="self-center inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card px-6 text-sm font-medium text-muted-foreground shadow-xs transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
         >
-          {showAll
-            ? "Fewer Projects"
-            : `More Projects (${DATA.projects.length - INITIAL_COUNT})`}
+          Show fewer
+          <ChevronDown className="size-4 rotate-180" />
         </button>
       )}
     </div>

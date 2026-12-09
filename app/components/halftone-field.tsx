@@ -20,6 +20,7 @@ uniform float hv;    // card hover 0..1
 uniform vec2 o;      // reveal origin, device px
 uniform float rv;    // reveal progress 0..1 (eased)
 uniform vec3 c0, c1, c2, c3;
+uniform vec2 qz;     // quiet zone half-size, as a fraction of the canvas (0 = off)
 
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p) {
@@ -61,6 +62,14 @@ void main() {
 
     float rad = (0.035 + 0.34 * v) * reveal;
     rad += (0.22 * lens + 0.07 * ripple * mi) * reveal + 0.16 * front;
+    // Quiet zone: dots thin out towards the centre so text on top stays
+    // readable. Each dot gets its own random cut-off, so the edge scatters
+    // instead of drawing a shape.
+    if (qz.x > 0.0) {
+        float e = length((cell - 0.5 * r) / (qz * r));
+        float jitter = h(floor(g) + 3.7) - 0.5;
+        rad *= mix(0.06, 1.0, smoothstep(0.35, 1.45, e + jitter * 0.6));
+    }
     rad = clamp(rad, 0.0, 0.47) * s;
 
     float mask = 1.0 - smoothstep(rad - 0.9, rad + 0.3, d);
@@ -97,15 +106,32 @@ function hexToRgb(hex: string): [number, number, number] {
 export function HalftoneField({
     active,
     palettes = PALETTES,
+    revealFrom = "pointer",
+    quiet,
+    trackPage = false,
     className,
 }: {
     active: boolean;
     palettes?: { dark: Palette; light: Palette };
+    /** Where the reveal circle grows from: the pointer, or the left edge. */
+    revealFrom?: "pointer" | "left";
+    /** Thin the dots around the centre, for text on top: half-width and
+     * half-height as fractions of the canvas. */
+    quiet?: [number, number];
+    /** Follow the pointer anywhere on the page, pinned to the canvas edge,
+     * instead of only while it is over the canvas. */
+    trackPage?: boolean;
     className?: string;
 }) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const activeRef = useRef(active);
     activeRef.current = active;
+    const revealFromRef = useRef(revealFrom);
+    revealFromRef.current = revealFrom;
+    const quietRef = useRef(quiet);
+    quietRef.current = quiet;
+    const trackPageRef = useRef(trackPage);
+    trackPageRef.current = trackPage;
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -135,7 +161,7 @@ export function HalftoneField({
         const u = (name: string) => gl.getUniformLocation(prog, name);
         const uR = u("r"), uT = u("t"), uDpr = u("dpr"), uM = u("m");
         const uMi = u("mi"), uMv = u("mv"), uHv = u("hv");
-        const uO = u("o"), uRv = u("rv");
+        const uO = u("o"), uRv = u("rv"), uQz = u("qz");
 
         // Follow the site theme (the html element's "dark" class).
         const applyPalette = () => {
@@ -160,9 +186,15 @@ export function HalftoneField({
             const rect = canvas.getBoundingClientRect();
             target.x = e.clientX - rect.left;
             target.y = e.clientY - rect.top;
-            target.inside =
-                target.x >= -40 && target.y >= -40 &&
-                target.x <= rect.width + 40 && target.y <= rect.height + 40;
+            if (trackPageRef.current) {
+                target.x = Math.min(Math.max(target.x, 0), rect.width);
+                target.y = Math.min(Math.max(target.y, 0), rect.height);
+                target.inside = true;
+            } else {
+                target.inside =
+                    target.x >= -40 && target.y >= -40 &&
+                    target.x <= rect.width + 40 && target.y <= rect.height + 40;
+            }
             if (pos.x < -9000) { pos.x = target.x; pos.y = target.y; }
         };
         const onLeave = () => { target.inside = false; };
@@ -191,8 +223,9 @@ export function HalftoneField({
             hover += ((activeRef.current ? 1 : 0) - hover) * (1 - Math.exp(-dt * 5));
             const isActive = activeRef.current;
             if (isActive !== wasActive) {
-                origin.x = target.x;
-                origin.y = target.y;
+                const fromLeft = revealFromRef.current === "left";
+                origin.x = fromLeft ? 0 : target.x;
+                origin.y = fromLeft ? canvas.clientHeight / 2 : target.y;
                 wasActive = isActive;
             }
             reveal = isActive
@@ -210,6 +243,8 @@ export function HalftoneField({
             gl.uniform1f(uHv, hover);
             gl.uniform2f(uO, origin.x * dpr, h - origin.y * dpr);
             gl.uniform1f(uRv, eased);
+            const qz = quietRef.current ?? [0, 0];
+            gl.uniform2f(uQz, qz[0], qz[1]);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         };
         const loop = (now: number) => {

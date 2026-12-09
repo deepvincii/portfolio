@@ -472,24 +472,6 @@ export const DATA = {
             ],
         },
         {
-            title: "Smart India Hackathon (SIH)",
-            badge: "University Finalist · Top 45 / 730",
-            date: "2024 – 2025",
-            location: "Parul University · National Round",
-            description:
-                "Ranked 3rd in the second round, placed Top 10 college-wide, and finished in the Top 45 out of 730 competing university teams in the national final round.",
-            image: "/sih.png",
-            screenshot: "/proj-img/namastesetu-sih.png",
-            screenshotAlt:
-                "NamasteSetu matching the symptom search “joint pain and swelling in the morning” to Janushula and ICD-11 ME92.0, with the Fast local AI banner",
-            href: "/certificates/sih-25",
-            linkLabel: "View Certificate",
-            links: [
-                { label: "View Certificate", href: "/certificates/sih-25" },
-                { label: "NamasteSetu", href: "https://namastesetu.dvinci.tech/" },
-            ],
-        },
-        {
             title: "Tech Expo '26",
             subtitle: "AR campus navigation for Android",
             badge: "341 Reviews",
@@ -507,6 +489,24 @@ export const DATA = {
             image: "/logos/tech-expo.svg",
             href: "https://www.linkedin.com/posts/deepakwork_techexpo2026-androidapp-development-activity-7425721838833385472-Kbjt",
             linkLabel: "LinkedIn Post",
+        },
+        {
+            title: "Smart India Hackathon (SIH)",
+            badge: "University Finalist · Top 45 / 730",
+            date: "2024 – 2025",
+            location: "Parul University · National Round",
+            description:
+                "Ranked 3rd in the second round, placed Top 10 college-wide, and finished in the Top 45 out of 730 competing university teams in the national final round.",
+            image: "/sih.png",
+            screenshot: "/proj-img/namastesetu-sih.png",
+            screenshotAlt:
+                "NamasteSetu matching the symptom search “joint pain and swelling in the morning” to Janushula and ICD-11 ME92.0, with the Fast local AI banner",
+            href: "/certificates/sih-25",
+            linkLabel: "View Certificate",
+            links: [
+                { label: "View Certificate", href: "/certificates/sih-25" },
+                { label: "NamasteSetu", href: "https://namastesetu.dvinci.tech/" },
+            ],
         },
     ] as AchievementItem[],
 } as const;

@@ -163,7 +163,7 @@ function PrizeTicket({
     const ticket = (
         <span
             style={TICKET_MASK}
-            className="inline-flex items-stretch rounded-[6px] bg-[#141414] text-[#faf8f3] select-none dark:bg-[#f4f1ea] dark:text-[#141414]"
+            className="inline-flex items-stretch rounded-[6px] bg-[#141414] text-[#faf8f3] select-none dark:bg-white dark:text-[#141414]"
         >
             <span className="flex items-center pl-3.5 pr-2.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#fbbf24] dark:text-[#b45309]">
                 {stub}

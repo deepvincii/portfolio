@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { HalftoneField } from "./halftone-field";
 
-const KEY = "launch:howsystems.work";
 const URL = "https://howsystems.work/";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -18,29 +17,18 @@ const PALETTES: { light: Palette; dark: Palette } = {
 /**
  * Bottom-left launch card: a live halftone with the product's name over it.
  * Hidden on phones, where it crowds the dock.
- * The whole card opens the site; once dismissed it stays away.
+ * The whole card opens the site. It shows on every page load; dismissing
+ * it only hides it until the next one.
  */
 export function LaunchBanner() {
     const [open, setOpen] = useState(false);
 
     useEffect(() => {
-        try {
-            if (localStorage.getItem(KEY) === "dismissed") return;
-        } catch {
-            // storage blocked: still show it
-        }
         const t = setTimeout(() => setOpen(true), 900);
         return () => clearTimeout(t);
     }, []);
 
-    const dismiss = () => {
-        setOpen(false);
-        try {
-            localStorage.setItem(KEY, "dismissed");
-        } catch {
-            // ignore storage errors
-        }
-    };
+    const dismiss = () => setOpen(false);
 
     return (
         <AnimatePresence>

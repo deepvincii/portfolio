@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { DATA } from "../data/resume";
+import type { ContributionDay } from "../data/github-contributions";
 import type {
     GitHubProfile,
     MediumPost,
@@ -109,7 +110,60 @@ function Section({ label, children }: { label: string; children: ReactNode }) {
     );
 }
 
-function GitHubCard({ profile }: { profile: GitHubProfile | null }) {
+/** Height of the heatmap, in boxes. */
+const ROWS = 4;
+
+/** GitHub's own greens, light theme then dark. Empty days stay neutral. */
+const LEVEL_CLASSES = [
+    "bg-muted",
+    "bg-[#9be9a8] dark:bg-[#0e4429]",
+    "bg-[#40c463] dark:bg-[#006d32]",
+    "bg-[#30a14e] dark:bg-[#26a641]",
+    "bg-[#216e39] dark:bg-[#39d353]",
+] as const;
+
+/** The last two months of contributions, four days to a column, oldest first. */
+function Heatmap({ days }: { days: ContributionDay[] }) {
+    if (days.length === 0) return null;
+    const total = days.reduce((sum, d) => sum + d.count, 0);
+
+    return (
+        <div className="mt-3 border-t border-border pt-2.5">
+            <div className="mb-2.5 flex items-baseline justify-between text-xs text-muted-foreground">
+                <span>Last 2 months</span>
+                <span>
+                    {total.toLocaleString("en-US")}{" "}
+                    {total === 1 ? "contribution" : "contributions"}
+                </span>
+            </div>
+            <div
+                role="img"
+                aria-label={`${total} GitHub contributions in the last 2 months`}
+                className="grid grid-flow-col gap-[5px]"
+                style={{
+                    gridTemplateColumns: `repeat(${Math.ceil(days.length / ROWS)}, minmax(0, 1fr))`,
+                    gridTemplateRows: `repeat(${ROWS}, auto)`,
+                }}
+            >
+                {days.map((d) => (
+                    <div
+                        key={d.date}
+                        title={`${d.count} on ${monthDay(d.date)}`}
+                        className={`aspect-square rounded-[4px] ${LEVEL_CLASSES[Math.min(Math.max(d.level, 0), 4)]}`}
+                    />
+                ))}
+            </div>
+        </div>
+    );
+}
+
+function GitHubCard({
+    profile,
+    activity,
+}: {
+    profile: GitHubProfile | null;
+    activity: ContributionDay[];
+}) {
     const joined = monthYear(profile?.createdAt ?? null);
     const stats = profile
         ? [
@@ -131,22 +185,7 @@ function GitHubCard({ profile }: { profile: GitHubProfile | null }) {
                     {stats.join(" · ")}
                 </p>
             )}
-            {profile && profile.repos.length > 0 && (
-                <Section label="Recent repositories">
-                    {profile.repos.map((repo) => (
-                        <ListLink
-                            key={repo.name}
-                            href={repo.url}
-                            title={repo.name}
-                            meta={
-                                [repo.language, repo.description]
-                                    .filter(Boolean)
-                                    .join(" · ") || null
-                            }
-                        />
-                    ))}
-                </Section>
-            )}
+            <Heatmap days={activity} />
             <div className="mt-3 flex">
                 <a
                     href={DATA.social.github.url}
@@ -326,7 +365,12 @@ export function ProfileCard({
 }) {
     switch (id) {
         case "github":
-            return <GitHubCard profile={profiles.github} />;
+            return (
+                <GitHubCard
+                    profile={profiles.github}
+                    activity={profiles.githubActivity}
+                />
+            );
         case "linkedin":
             return <LinkedInCard />;
         case "medium":

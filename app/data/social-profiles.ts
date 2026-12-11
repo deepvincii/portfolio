@@ -1,14 +1,8 @@
+import { fetchContributions } from "./github-contributions";
+import type { ContributionDay } from "./github-contributions";
 import { DATA } from "./resume";
 
 /** Live data for the hover cards on the hero's social icons. Every field may be missing if a fetch fails. */
-
-export type GitHubRepo = {
-    name: string;
-    url: string;
-    description: string | null;
-    language: string | null;
-    stars: number;
-};
 
 export type GitHubProfile = {
     login: string;
@@ -19,7 +13,6 @@ export type GitHubProfile = {
     following: number;
     publicRepos: number;
     createdAt: string | null;
-    repos: GitHubRepo[];
 };
 
 export type MediumPost = {
@@ -30,6 +23,8 @@ export type MediumPost = {
 
 export type SocialProfiles = {
     github: GitHubProfile | null;
+    /** The last two months of contributions, oldest first. */
+    githubActivity: ContributionDay[];
     medium: MediumPost[];
 };
 
@@ -62,22 +57,10 @@ type ApiUser = {
     created_at: string | null;
 };
 
-type ApiRepo = {
-    name: string;
-    html_url: string;
-    description: string | null;
-    language: string | null;
-    stargazers_count: number;
-    fork: boolean;
-};
-
 async function fetchGitHub(username: string): Promise<GitHubProfile | null> {
-    const [user, repos] = await Promise.all([
-        getJson<ApiUser>(`https://api.github.com/users/${username}`),
-        getJson<ApiRepo[]>(
-            `https://api.github.com/users/${username}/repos?sort=pushed&per_page=10`,
-        ),
-    ]);
+    const user = await getJson<ApiUser>(
+        `https://api.github.com/users/${username}`,
+    );
     if (!user) return null;
     return {
         login: user.login,
@@ -88,17 +71,19 @@ async function fetchGitHub(username: string): Promise<GitHubProfile | null> {
         following: user.following,
         publicRepos: user.public_repos,
         createdAt: user.created_at,
-        repos: (repos ?? [])
-            .filter((r) => !r.fork)
-            .slice(0, 2)
-            .map((r) => ({
-                name: r.name,
-                url: r.html_url,
-                description: r.description,
-                language: r.language,
-                stars: r.stargazers_count,
-            })),
     };
+}
+
+/** Days shown in the card: 15 columns of 4, about two months. */
+const ACTIVITY_DAYS = 60;
+
+async function fetchGitHubActivity(
+    username: string,
+): Promise<ContributionDay[]> {
+    const { days } = await fetchContributions(username);
+    return days
+        .slice(-ACTIVITY_DAYS)
+        .map(({ date, count, level }) => ({ date, count, level }));
 }
 
 function decodeEntities(s: string) {
@@ -143,9 +128,10 @@ async function fetchMedium(profileUrl: string): Promise<MediumPost[]> {
 }
 
 export async function getSocialProfiles(): Promise<SocialProfiles> {
-    const [github, medium] = await Promise.all([
+    const [github, githubActivity, medium] = await Promise.all([
         fetchGitHub(DATA.githubUsername),
+        fetchGitHubActivity(DATA.githubUsername),
         fetchMedium(DATA.social.medium.url),
     ]);
-    return { github, medium };
+    return { github, githubActivity, medium };
 }

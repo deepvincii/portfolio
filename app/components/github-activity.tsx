@@ -1,10 +1,8 @@
+import { fetchContributions } from "../data/github-contributions";
+import type { ContributionDay } from "../data/github-contributions";
 import { DATA } from "../data/resume";
 
-type Contribution = {
-    date: string;
-    count: number;
-    level: number;
-};
+type Contribution = ContributionDay;
 
 const LEVEL_CLASSES = [
     "rounded-[2px] bg-muted",
@@ -39,28 +37,14 @@ function formatDate(dateStr: string) {
     });
 }
 
-async function fetchContributions(
+async function loadContributions(
     username: string,
 ): Promise<{ total: number; contributions: Contribution[] }> {
-    try {
-        const res = await fetch(
-            `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
-            {
-                next: { revalidate: 3600 },
-                signal: AbortSignal.timeout(6000),
-            },
-        );
-        if (!res.ok) return { total: 0, contributions: [] };
-        const data = await res.json();
-        const contributions: Contribution[] = data.contributions ?? [];
-        const total =
-            typeof data.total?.lastYear === "number"
-                ? data.total.lastYear
-                : contributions.reduce((acc, c) => acc + c.count, 0);
-        return { total, contributions };
-    } catch {
-        return { total: 0, contributions: [] };
-    }
+    const { total, days } = await fetchContributions(username);
+    return {
+        total: total ?? days.reduce((acc, c) => acc + c.count, 0),
+        contributions: days,
+    };
 }
 
 function buildFallbackGrid(): { total: number; contributions: Contribution[] } {
@@ -77,7 +61,7 @@ function buildFallbackGrid(): { total: number; contributions: Contribution[] } {
 
 export async function GitHubActivity() {
     const username = DATA.githubUsername;
-    const fetched = await fetchContributions(username);
+    const fetched = await loadContributions(username);
     const { total, contributions } =
         fetched.contributions.length > 0 ? fetched : buildFallbackGrid();
 

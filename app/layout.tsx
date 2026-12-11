@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { FlickeringGrid } from "./components/flickering-grid";
@@ -97,6 +98,12 @@ export default function RootLayout({
                 <LaunchBanner />
                 <Analytics />
                 <SpeedInsights />
+                {/* Cloudflare Web Analytics */}
+                <Script
+                    src="https://static.cloudflareinsights.com/beacon.min.js"
+                    data-cf-beacon='{"token": "50aa45cfe34a4f8a999121ef67a46b2c"}'
+                    strategy="afterInteractive"
+                />
             </body>
         </html>
     );

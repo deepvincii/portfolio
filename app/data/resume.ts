@@ -11,8 +11,12 @@ export type WorkItem = {
     logoBg?: string;
     start: string;
     end: string;
+    /** Show last month (e.g. "Nov 2026") instead of `end`. Updates with each page rebuild. */
+    endIsLastMonth?: boolean;
     description: string;
     highlights?: string[];
+    /** What the work was about, shown as plain pills above the stack. */
+    topics?: string[];
     technologies?: string[];
 };
 
@@ -157,15 +161,14 @@ export const DATA = {
             start: "May 2026",
             end: "Present",
             description:
-                "Building full-stack products end to end: multi-tenant SaaS, realtime dashboards, geo-aware backends and self-hosted LLM tools.",
+                "Building full-stack products: a CPU-hosted LLM, a delivery backend, a multi-tenant SaaS and live dashboards.",
             highlights: [
-                "Built a multi-tenant SaaS on NestJS, Prisma and PostgreSQL with role and permission guards, OTP resets and PDF/Excel reports.",
-                "Shipped realtime features over Socket.IO, from an embeddable support chat to live booking, billing and inventory dashboards.",
-                "Ran an LLM on plain CPUs (llama.cpp) with grounding checks and retry-on-feedback, so 98.7% of users get a usable draft.",
-                "Designed a geo-aware delivery backend: PostGIS, H3 zone matching, route ETAs and UPI payments.",
-                "Moved slow work to background queues (BullMQ, Postgres): rendered transcripts, scheduled reports, emails and WhatsApp alerts.",
-                "Built an AI video narration pipeline (ffmpeg, LLM scripting, local TTS) and a Three.js 3D room viewer.",
+                "Ran an LLM on plain CPUs, with no GPU, using llama.cpp. Grounding checks and auto-retries get 98.7% of users a usable draft.",
+                "Built a delivery backend that matches orders to H3 map zones, estimates arrival times and takes UPI payments (PostGIS).",
+                "Built a multi-tenant SaaS and real-time booking, billing and stock dashboards (NestJS, PostgreSQL, Socket.IO).",
+                "Built an AI pipeline that writes and voices narration for videos (LLM, local TTS, ffmpeg).",
             ],
+            topics: ["Multi-tenant SaaS", "Real-time systems", "Geospatial", "Self-hosted LLMs"],
             technologies: [
                 "TypeScript",
                 "NestJS",
@@ -181,6 +184,38 @@ export const DATA = {
             ],
         },
         {
+            // The real company name is kept private on purpose. Title is a
+            // placeholder until the real contract title is confirmed.
+            company: "Stealth Company",
+            badges: ["Contract"],
+            badgeVariant: "contract",
+            location: "Remote",
+            title: "AI Training Engineer, Agentic Coding Evaluation (Contract)",
+            logoUrl: "/logos/stealth.png",
+            start: "Jun 2026",
+            end: "Present",
+            endIsLastMonth: true,
+            description:
+                "Designed hard evaluation tasks for frontier AI coding agents.",
+            highlights: [
+                "Designed hard evaluation tasks for frontier AI coding agents, where the agent has to fix deep bugs, build missing features or speed up slow code on its own.",
+                "Turned open-source libraries and purpose-built codebases into sealed, offline Docker benchmarks with hidden automated grading.",
+                "Built pytest suites that accept any correct solution and reject partial or overfit ones.",
+                "Calibrated difficulty against frontier models (Claude, Gemini) through agent rollouts and trajectory analysis, and ran cheat trials so graders can't be gamed.",
+                "Example tasks: restoring a payments ledger after split-brain failovers, and recovering rows from crashed SQLite WAL files.",
+                "Worked across Python, Go, C and Kotlin codebases.",
+            ],
+            topics: [
+                "AI agent evals",
+                "Benchmark design",
+                "Crash recovery",
+                "Distributed systems",
+                "Database internals",
+                "Performance",
+            ],
+            technologies: ["Python", "Go", "C", "Kotlin", "SQLite", "PostgreSQL", "Docker", "pytest", "Bash"],
+        },
+        {
             company: "ISRAD Sports LLP",
             badges: ["Contract"],
             badgeVariant: "contract",
@@ -191,12 +226,12 @@ export const DATA = {
             start: "Jan 2026",
             end: "Feb 2026",
             description:
-                "Developed a React Native mobile application for a pickleball club featuring real-time score tracking, player leaderboards, and GPU-accelerated court animations using React Native Skia and Reanimated.",
+                "Built a pickleball club's mobile app in React Native, with live scoring, leaderboards and GPU court animations.",
             highlights: [
-                "Developed a React Native mobile app for a pickleball club.",
-                "Built real-time score tracking and player leaderboards.",
-                "Added GPU-accelerated court animations with React Native Skia and Reanimated.",
+                "Built a pickleball club's mobile app in React Native, with live match scoring and player leaderboards.",
+                "Drew smooth, GPU-powered court animations with Skia and Reanimated.",
             ],
+            topics: ["Mobile apps", "Live scoring", "GPU animation"],
             technologies: ["React Native", "Skia", "Reanimated"],
         },
         {
@@ -210,13 +245,13 @@ export const DATA = {
             start: "Nov 2025",
             end: "Dec 2025",
             description:
-                "Designed and implemented RESTful backend services for an AR/VR platform handling optimized image streaming and an automated 360° image-to-panorama pipeline using Hugin. Evaluated COLMAP and HLOC visual localization libraries for indoor environments, and built an Android AR navigation module using ARCore, SceneView, and Kotlin to anchor 3D navigation routes onto real-world surfaces.",
+                "Built AR indoor navigation for Android and the backend for an AR/VR platform.",
             highlights: [
-                "Designed RESTful backend services for an AR/VR platform with optimized image streaming.",
-                "Automated a 360° image-to-panorama pipeline using Hugin.",
-                "Evaluated COLMAP and HLOC visual localization libraries for indoor environments.",
-                "Built an Android AR navigation module with ARCore, SceneView, and Kotlin that anchors 3D routes onto real-world surfaces.",
+                "Built AR indoor navigation for Android that pins 3D routes onto real surfaces through the camera (ARCore, SceneView, Kotlin).",
+                "Compared COLMAP and HLOC for locating a phone indoors from its camera.",
+                "Built the platform's backend: REST APIs, fast image streaming and an automatic 360° panorama pipeline (Hugin).",
             ],
+            topics: ["Augmented reality", "Indoor navigation", "Visual localization", "Image processing"],
             technologies: ["Kotlin", "ARCore", "SceneView", "Hugin", "COLMAP", "HLOC"],
         },
     ] as WorkItem[],

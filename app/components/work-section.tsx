@@ -49,8 +49,15 @@ function Badge({ item, label }: { item: WorkItem; label: string }) {
     );
 }
 
-function ExperienceCard({ work }: { work: WorkItem }) {
+function ExperienceCard({
+    work,
+    lastMonth,
+}: {
+    work: WorkItem;
+    lastMonth: string;
+}) {
     const [open, setOpen] = useState(false);
+    const end = work.endIsLastMonth ? lastMonth : work.end;
     const bullets = work.highlights?.length
         ? work.highlights
         : [work.description];
@@ -101,7 +108,7 @@ function ExperienceCard({ work }: { work: WorkItem }) {
                         aria-label={`${open ? "Hide" : "Show"} what I did at ${work.company}`}
                         className="group inline-flex items-center gap-1.5 text-sm font-medium tabular-nums text-foreground cursor-pointer"
                     >
-                        {work.start} - {work.end}
+                        {work.start} - {end}
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 24 24"
@@ -142,6 +149,21 @@ function ExperienceCard({ work }: { work: WorkItem }) {
                                     </li>
                                 ))}
                             </ul>
+                            {work.topics && work.topics.length > 0 && (
+                                <div
+                                    className="flex flex-wrap gap-1.5"
+                                    aria-label="Topics"
+                                >
+                                    {work.topics.map((topic) => (
+                                        <span
+                                            key={topic}
+                                            className="inline-flex h-6 items-center rounded-full bg-secondary px-2.5 text-[11px] font-medium text-muted-foreground"
+                                        >
+                                            {topic}
+                                        </span>
+                                    ))}
+                                </div>
+                            )}
                             {work.technologies && work.technologies.length > 0 && (
                                 <div
                                     className="flex flex-wrap gap-1.5"
@@ -160,11 +182,16 @@ function ExperienceCard({ work }: { work: WorkItem }) {
     );
 }
 
-export function WorkSection() {
+/** lastMonth comes from the server, so the first paint and hydration agree. */
+export function WorkSection({ lastMonth }: { lastMonth: string }) {
     return (
         <ul className="flex w-full flex-col">
             {DATA.work.map((work) => (
-                <ExperienceCard key={work.company} work={work} />
+                <ExperienceCard
+                    key={work.company}
+                    work={work}
+                    lastMonth={lastMonth}
+                />
             ))}
         </ul>
     );

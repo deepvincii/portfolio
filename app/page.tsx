@@ -12,6 +12,7 @@ import { SectionIndex } from "./components/section-index";
 import { SocialLinks } from "./components/social-links";
 import { DATA } from "./data/resume";
 import { getSocialProfiles } from "./data/social-profiles";
+import { lastMonthLabel } from "./lib/dates";
 
 export const revalidate = 3600;
 
@@ -155,7 +156,7 @@ export default async function Page() {
                         <h2 className="text-xl font-bold">Experience</h2>
                     </BlurFade>
                     <BlurFade delay={BLUR_FADE_DELAY * 6}>
-                        <WorkSection />
+                        <WorkSection lastMonth={lastMonthLabel()} />
                     </BlurFade>
                 </div>
             </section>

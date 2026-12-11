@@ -21,6 +21,13 @@ export const TECH_ICONS: Record<string, TechIcon> = {
     java: { src: DEVICON("java") },
     cplusplus: { src: DEVICON("cplusplus") },
     c: { src: DEVICON("c") },
+    go: { src: DEVICON("go") },
+    bash: {
+        src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-plain.svg",
+        invertInDark: true,
+    },
+    sqlite: { src: DEVICON("sqlite") },
+    pytest: { src: DEVICON("pytest") },
     nodejs: { src: DEVICON("nodejs") },
     express: { src: DEVICON("express"), invertInDark: true },
     react: { src: DEVICON("react") },

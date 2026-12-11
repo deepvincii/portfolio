@@ -165,15 +165,15 @@ function PrizeTicket({
             style={TICKET_MASK}
             className="inline-flex items-stretch rounded-[6px] bg-[#141414] text-[#faf8f3] select-none dark:bg-white dark:text-[#141414]"
         >
-            <span className="flex items-center pl-3.5 pr-2.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#fbbf24] dark:text-[#b45309]">
+            <span className="flex items-center pl-3 pr-2 py-1.5 font-mono text-[8.5px] font-bold uppercase tracking-[0.12em] text-[#fbbf24] sm:pl-3.5 sm:pr-2.5 sm:py-2 sm:text-[10px] dark:text-[#b45309]">
                 {stub}
             </span>
             <span
                 aria-hidden="true"
                 className="my-1.5 border-l border-dashed border-white/25 dark:border-black/20"
             />
-            <span className="flex flex-col justify-center pl-2.5 pr-3.5 py-2 text-left">
-                <span className="font-mono text-[17px] font-bold leading-none tracking-[-0.03em] tabular-nums">
+            <span className="flex flex-col justify-center pl-2 pr-3 py-1.5 text-left sm:pl-2.5 sm:pr-3.5 sm:py-2">
+                <span className="font-mono text-[14px] font-bold leading-none tracking-[-0.03em] tabular-nums sm:text-[17px]">
                     {value}
                 </span>
                 {caption && (
@@ -186,7 +186,7 @@ function PrizeTicket({
     );
 
     const wrapperClass =
-        "absolute top-2 -right-1 sm:-top-1 sm:-right-6 md:-right-8 z-20 origin-center will-change-transform rotate-[8deg] drop-shadow-[0_4px_10px_rgba(0,0,0,0.2)] transition-transform duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-0 group-hover:-translate-y-1 group-hover:scale-[1.03] hover:rotate-0 dark:drop-shadow-[0_5px_14px_rgba(0,0,0,0.58)] motion-reduce:transition-none";
+        "absolute top-3.5 right-0 sm:-top-1 sm:-right-6 md:-right-8 z-20 origin-center will-change-transform rotate-[6deg] sm:rotate-[8deg] drop-shadow-[0_4px_10px_rgba(0,0,0,0.2)] transition-transform duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-0 group-hover:-translate-y-1 group-hover:scale-[1.03] hover:rotate-0 dark:drop-shadow-[0_5px_14px_rgba(0,0,0,0.58)] motion-reduce:transition-none";
 
     if (href) {
         return (
@@ -369,7 +369,7 @@ function AchievementRow({ item }: { item: AchievementItem }) {
             <div className="flex min-w-0 flex-1 flex-col gap-2.5">
                 <div
                     className={`flex flex-col gap-1.5 ${
-                        item.prize || item.rating ? "pr-[140px] sm:pr-0" : ""
+                        item.prize || item.rating ? "pr-[118px] sm:pr-0" : ""
                     }`}
                 >
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
@@ -404,7 +404,7 @@ function AchievementRow({ item }: { item: AchievementItem }) {
                     <div className="sm:hidden">
                         <Preview
                             item={item}
-                            className="aspect-[16/9] w-full max-w-[300px]"
+                            className="aspect-[16/9] w-full"
                         />
                     </div>
                 ) : null}

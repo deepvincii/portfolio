@@ -8,11 +8,10 @@ type Contribution = {
 
 const LEVEL_CLASSES = [
     "rounded-[2px] bg-muted",
-    // GitHub's own greens: light theme first, dark theme after `dark:`.
-    "rounded-[2px] bg-[#9be9a8] dark:bg-[#0e4429]",
-    "rounded-[2px] bg-[#40c463] dark:bg-[#006d32]",
-    "rounded-[2px] bg-[#30a14e] dark:bg-[#26a641]",
-    "rounded-[2px] bg-[#216e39] dark:bg-[#39d353]",
+    "rounded-[2px] bg-foreground/20",
+    "rounded-[2px] bg-foreground/40",
+    "rounded-[2px] bg-foreground/65",
+    "rounded-[2px] bg-foreground",
 ] as const;
 
 const MONTHS = [
